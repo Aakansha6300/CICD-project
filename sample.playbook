@@ -1,0 +1,28 @@
+---
+- name: install packages and create files/dirs
+  hosts: app_servers
+  become: yes
+
+  tasks:
+    - name: install tree package
+      apt:
+        name: tree
+        state: present
+        update_cache: yes
+
+    - name: install wget package
+      apt:
+        name: wget
+        state: present
+
+    - name: create a directory
+      file:
+        path: /home/ubuntu/ansible_practice
+        state: directory
+        mode: '0755'
+
+    - name: create a file
+      copy:
+        dest: /home/ubuntu/ansible_practice/test1.txt
+        content: "hello from ansible server!"
+

@@ -1,0 +1,50 @@
+pipeline {
+    agent any
+
+     environment {
+         ANSIBLE_DIR="/home/ubuntu/jenkins-ansible"
+         INVENTORY="hosts"
+         PLAYBOOK="sample.playbook"
+     }
+    
+    
+
+    stages {
+        stage('Debug SSH') {
+    steps {
+        sh 'echo $HOME && whoami && ls -la ~/.ssh'
+    }
+}
+
+        stage('Ansible version check') {
+            steps {
+                sh 'ansible --version'
+            } 
+        }
+        stage('Ansible dry run'){
+            steps {
+                sh """
+                cd $ANSIBLE_DIR
+                ansible-playbook -i $INVENTORY  $PLAYBOOK  --check
+                """
+            }
+        }
+        stage('Ansible apply'){
+            steps {
+                sh """
+                cd  $ANSIBLE_DIR
+                ansible-playbook -i  $INVENTORY  $PLAYBOOK 
+                """
+            }
+        }
+    }
+    post {
+        success{
+            echo 'CICD succsessful'
+        }
+        failure{
+            echo 'CICD failed'
+        }
+    }
+}
+

@@ -1,0 +1,2 @@
+[app_servers]
+app_server ansible_host=172.31.11.124  ansible_user=ubuntu
